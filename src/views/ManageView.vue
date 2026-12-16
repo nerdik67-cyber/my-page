@@ -33,7 +33,7 @@
     </table>
   </section>
 
-  <!-- менеджеры: доступны администратору -->
+  <!-- менеджеры доступны администратору -->
   <template v-if="managers">
     <hr v-if="bookings">
     <section class="py-5">
@@ -64,7 +64,7 @@
     </section>
   </template>
 
-  <!-- прайсы: доступны администратору -->
+  <!-- прайсы доступны администратору -->
   <template v-if="prices">
     <hr>
     <section class="py-5">
@@ -107,7 +107,7 @@ export default {
   name: 'ManageView',
   data() {
     return {
-      // null - раздел недоступен для этой роли и на странице не показывается
+      // null раздел недоступен для этой роли и на странице не показывается
       bookings: null,
       managers: null,
       prices: null,
@@ -121,13 +121,13 @@ export default {
       this.$router.push('/login')
       return
     }
-    // менеджер получит только заявки, администратор - менеджеров и прайсы
+    // менеджер получит только заявки, администратор менеджеров и прайсы
     this.bookings = await this.load('/booking')
     this.managers = await this.load('/user')
     this.prices = await this.load('/price')
   },
   methods: {
-    // загрузка списка: вернёт массив или null, если доступа нет
+    // загрузка списка вернёт массив или null если доступа нет
     async load(url) {
       const res = await fetch(API + url, { headers: authHeaders() })
       if (!res.ok) return null

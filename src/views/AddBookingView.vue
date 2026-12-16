@@ -214,7 +214,7 @@ export default {
       this.message = ''
       this.created = null
 
-      // отчество необязательное - отправляем, только если заполнено
+      // отчество необязательное отправляем только если заполнено
       const guests = []
       for (const g of this.guests) {
         const item = {

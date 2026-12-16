@@ -73,7 +73,7 @@ export default {
       this.errors = {}
       this.message = ''
 
-      // файл можно отправить только через FormData
+      // файл можно отправить только через форм дата
       const form = new FormData()
       form.append('surname', this.surname)
       form.append('name', this.name)
@@ -82,7 +82,7 @@ export default {
       form.append('password', this.password)
       if (this.photo) form.append('photo_file', this.photo)
 
-      // Content-Type не указываем - браузер сам поставит нужный для FormData
+      // контент тайп не указываем - браузер сам поставит нужный для фд
       const res = await fetch(API + '/user', {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Authorization': 'Bearer ' + getToken() },

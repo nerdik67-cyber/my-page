@@ -30,7 +30,7 @@ export function removeToken() {
   localStorage.removeItem('token')
 }
 
-// сервер отдаёт адреса фото вида http://server/..., заменяем на настоящий адрес
+// сервер отдаёт адреса фоток вида http://server/... заменяем на настоящий адрес
 export function fixPhoto(url) {
   if (!url) return ''
   return url.replace('http://server/', HOST + '/')

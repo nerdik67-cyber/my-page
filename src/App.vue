@@ -14,7 +14,7 @@ export default {
     isHome() {
       return this.$route.path === '/'
     },
-    // на главной странице - фоновая картинка отеля
+    // на главной странице фоновая картинка отеля
     pageStyle() {
       if (!this.isHome) return {}
       return {
@@ -72,7 +72,7 @@ export default {
       </div>
     </header>
 
-    <!-- key нужен, чтобы страница заявки перезагружалась при поиске другого кода -->
+    <!-- key нужен чтоб страница заявки перезагружалась при поиске другого кода -->
     <router-view :key="$route.fullPath" @login="isAuth = true" />
   </div>
 </template>
