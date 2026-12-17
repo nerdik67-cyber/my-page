@@ -1,5 +1,5 @@
-export const HOST = 'https://server.vippo.ru'
-//  export const HOST = 'http://10.74.10.10'
+// export const HOST = 'https://server.vippo.ru'
+ export const HOST = 'http://10.74.10.10'
 export const API = HOST + '/api'
 
 export const HEADERS = {

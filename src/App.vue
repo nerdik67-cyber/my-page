@@ -18,7 +18,7 @@ export default {
     pageStyle() {
       if (!this.isHome) return {}
       return {
-        backgroundImage: "url('/assets/images/hotel.jpg')",
+        backgroundImage: `url('${import.meta.env.BASE_URL}assets/images/hotel.jpg')`,
         backgroundSize: 'cover',
         minHeight: '100vh'
       }

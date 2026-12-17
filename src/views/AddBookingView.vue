@@ -199,11 +199,19 @@ export default {
     async loadPrices() {
       if (!this.arrDate || !this.depDate) return
       for (const c of this.categories) {
-        const res = await fetch(API + '/calculation?arr_date=' + this.arrDate +
-          '&dep_date=' + this.depDate + '&room_category_id=' + c.id, { headers: HEADERS })
+        const res = await fetch(API + '/calculation', {
+            method: 'POST',
+            headers: HEADERS,
+            body: JSON.stringify({
+                arr_date: this.arrDate,
+                dep_date: this.depDate,
+                room_category_id: c.id
+            })
+
+        })
         const data = await res.json()
-        if (res.ok) {
-          c.price = data.data.cost || data.data
+        if (res.ok && data.data && data.data.length > 0) {
+          c.price = data.data[0].value
         } else {
           c.price = null
         }
